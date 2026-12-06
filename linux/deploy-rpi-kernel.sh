@@ -41,7 +41,7 @@ LOCALVERSION_USER="${LOCALVERSION+set}"
 SCRIPT_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 # shellcheck source=build_kernel.sh
 source "$SCRIPT_DIR/build_kernel.sh"   # log/warn/die, kbuild_*
-CONFIG_FRAGMENTS="$SCRIPT_DIR/config/kdump.config${CONFIG_FRAGMENTS:+ $CONFIG_FRAGMENTS}"
+CONFIG_FRAGMENTS="$SCRIPT_DIR/config/kdump.config $SCRIPT_DIR/config/pm-debug.config${CONFIG_FRAGMENTS:+ $CONFIG_FRAGMENTS}"
 
 DO_PROMOTE=0
 DO_LIST=0

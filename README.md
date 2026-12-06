@@ -40,8 +40,8 @@ KSRC=~/linux/stable-linux ./deploy-wsl-kernel.sh -t A              # WSL2 kernel
 
 | Script | Build dir | Fragments | Then |
 |---|---|---|---|
-| `build_vng_kernel.sh` | `build-vng-<ARCH>` | `config/vng.config` + `config/kdump.config` | boot with `vng_runner` |
-| `deploy-rpi-kernel.sh` | `build-<ARCH>` | `config/kdump.config` | stage to the Pi's tryboot slot, `--promote` once verified |
+| `build_vng_kernel.sh` | `build-vng-<ARCH>` | `config/vng.config` + `config/kdump.config` + `config/pm-debug.config` | boot with `vng_runner` |
+| `deploy-rpi-kernel.sh` | `build-<ARCH>` | `config/kdump.config` + `config/pm-debug.config` | stage to the Pi's tryboot slot, `--promote` once verified |
 | `deploy-wsl-kernel.sh` | `build-x86_64` | none | copy bzImage to Windows, point `.wslconfig` at it |
 
 Environment knobs shared by all of them: `KSRC`, `ARCH`, `BUILD_NAME` (the
